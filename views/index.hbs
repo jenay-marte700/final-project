@@ -1,0 +1,30 @@
+<header>
+    <h1>Songs on Repeat</h1>
+    <p>Welcome to Songs on Repeat,
+        a platform where you can share your favorite songs
+        and discover new music from others.
+        Explore the newest entries and
+        find your next favorite track!</p>
+</header>
+
+<main>
+    <h2>Newest Entries</h2>
+
+    <div class="archive">
+        {{#each entries}}
+        <div class="song-card">
+            <h3>{{this.songTitle}}</h3>
+            <p class="artist">{{this.artist}}</p>
+
+            <div class="tags">
+                <span>{{this.genre}}</span>
+                <span>{{this.mood}}</span>
+            </div>
+
+            <p class="reason">{{this.reason}}</p>
+        </div>
+        {{else}}
+        <p>No entries found.</p>
+        {{/each}}
+    </div>
+</main>
