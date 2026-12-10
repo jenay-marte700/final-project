@@ -4,7 +4,7 @@ const Entry = require('../models/Entry');
 
 /* GET home page. */
 router.get('/', function (req, res, next) {
-    Entry.find().lean()
+    Entry.find()
         .then(function (data) {
 
             res.render('index', {
