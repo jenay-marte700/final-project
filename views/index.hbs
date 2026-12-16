@@ -7,6 +7,30 @@
         find your next favorite track!</p>
 </header>
 
+<section class="submission">
+    <h2>Submit Your Favorite Song!</h2>
+    <p>Anonymously share your favorite song with the community!</p>
+
+    <form action="/entries" method="POST">
+        <label for="songTitle">Song Title</label>
+        <input type="text" id="songTitle" name="songTitle" required>
+
+        <label for="artist">Artist</label>
+        <input type="text" id="artist" name="artist" required>
+
+        <label for="genre">Genre</label>
+        <input type="text" id="genre" name="genre">
+
+        <label for="mood">Mood</label>
+        <input type="text" id="mood" name="mood">
+
+        <label for="reason">Why do you love this song?</label>
+        <textarea id="reason" name="reason"></textarea>
+
+        <button type="submit">Submit your song</button>
+    </form>
+</section>
+
 <main>
     <h2>Newest Entries</h2>
 

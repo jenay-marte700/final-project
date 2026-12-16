@@ -31,5 +31,35 @@ router.get('/entries', function (req, res) {
         });
 });
 
+/* POST new entry page. */
+router.post('/entries', function (req, res) {
+    const newEntry = new Entry({
+        songTitle: req.body.songTitle,
+        artist: req.body.artist,
+        genre: req.body.genre,
+        mood: req.body.mood,
+        reason: req.body.reason
+    });
 
+    if (!newEntry.songTitle || !newEntry.artist || !newEntry.genre || !newEntry.mood || !newEntry.reason) {
+        return res.status(400).json({
+            error: 'All fields are required.'
+        });
+    }
+
+    newEntry.save()
+        .then(function (savedEntry) {
+            if (req.is('application/json')) {
+                return res.status(201).json(savedEntry);
+            } 
+                res.redirect('/');
+            
+        })
+
+        .catch(function (error) {
+            res.status(500).json({
+                error: 'An error occurred while saving the entry.'
+            });
+        });
+});
 module.exports = router;
