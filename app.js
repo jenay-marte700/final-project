@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+//modules
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -7,6 +8,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const mongoose = require('mongoose');
 
+//route files
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
@@ -23,6 +25,7 @@ mongoose.connect(process.env.MONGODB_URL, { dbName: 'songsOnRepeat' })
   })
 
 // view engine setup
+// handlebars
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'hbs');
 

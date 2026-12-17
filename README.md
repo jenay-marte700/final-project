@@ -37,6 +37,7 @@ Fonts
 
 Images
 - https://wmpskinsarchive.neocities.org 
+- https://www.glitter-graphics.com/search?tags=music&categoryID=64&page=3 
 
 Coding help
 - https://www.w3schools.com/html/html_iframe.asp 
