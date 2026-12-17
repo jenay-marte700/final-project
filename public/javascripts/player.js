@@ -2,18 +2,23 @@ const tracks = document.querySelectorAll('.track');
 const video = document.getElementById('video');
 const nowPlaying = document.getElementById('now-playing');
 
+
 let currentTrack = 0;
 let playlist = [];
 
 // extract video IDs from YouTube links
 function getVideoId(link) {
     try {
+
+        //converts link into url object
         const url = new URL(link);
 
+        //for shortened youtube links
         if (url.hostname === 'youtu.be') {
             return url.pathname.split('/')[1];
         }
 
+        //gets the video id from these types of links
         if (url.hostname === 'www.youtube.com' ||
             url.hostname === 'youtube.com' ||
             url.hostname === 'm.youtube.com') {
@@ -29,9 +34,13 @@ function getVideoId(link) {
 
 // create playlist
 tracks.forEach(function (track) {
+    //get the video id from the link
     const videoId = getVideoId(track.dataset.url);
 
+    //checks for valid characters in the link
     if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+
+        //add the songs video ID, title, artist to the playlist
         playlist.push({
             videoId: videoId,
             title: track.dataset.title,
@@ -40,7 +49,7 @@ tracks.forEach(function (track) {
     }
 });
 
-// Display a song
+// Display a song, autoplay is off
 function loadSong(autoplay = false) {
     if (playlist.length === 0) {
         nowPlaying.textContent = 'No songs available yet.';
@@ -49,9 +58,11 @@ function loadSong(autoplay = false) {
 
     const song = playlist[currentTrack];
 
+    //updates the iframe with the link
     video.src = 'https://www.youtube.com/embed/' +
         song.videoId + (autoplay ? '?autoplay=1' : '');
 
+        // shows the current song title and artist
     nowPlaying.textContent = song.title + ' - ' + song.artist;
 }
 
