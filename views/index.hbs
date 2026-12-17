@@ -12,6 +12,7 @@
     </a>
 </header>
 
+<!-- Collapsible section for the submission form -->
 <details class="submission">
     <summary>Submit Your Favorite Song!</summary>
     <p>Anonymously share your favorite song with the community!</p>
@@ -39,6 +40,7 @@
     </form>
 </details>
 
+<!-- archive section -->
 <main>
 
     <div class="archive">
@@ -54,6 +56,8 @@
 
             <p class="reason">{{this.reason}}</p>
         </div>
+
+        <!-- (shows up if archive is empty) -->
         {{else}}
         <p>No entries found.</p>
         {{/each}}

@@ -13,6 +13,7 @@
         allow="autoplay; encrypted-media; fullscreen"
         allowfullscreen>
         
+        <!-- iframe to embed the videos -->
         </iframe>
 
         <button id="previous" aria-label="Previous Song"></button>
@@ -23,7 +24,11 @@
 </div>
 
 <div id="playlist" hidden>
+
+   <!-- goes through the entries retrieved from MongoDB -->
     {{#each entries}}
+
+<!-- keeps each song's link, title, and artist to display under the player -->
         <div class="track"
             data-url="{{this.youtubeUrl}}"
             data-title="{{this.songTitle}}"
