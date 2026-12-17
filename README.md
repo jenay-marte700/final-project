@@ -25,6 +25,24 @@ https://songs-on-repeat.onrender.com
 - List any third-party assets used in the project (e.g., sound effects, images, fonts) and provide proper attribution.
 - Acknowledge any resources, tutorials, or references you used to help complete the project.
 
+Fonts
+- [Rubik Dirt](https://fonts.google.com/specimen/Rubik+Dirt)
+- [Play](https://fonts.google.com/specimen/Play) 
+
+Images
+- https://wmpskinsarchive.neocities.org 
+
+Test song
+
+title - Capable of Love
+artist - PinkPantheress
+genre - Electronic Pop
+Mood - Bittersweet
+reason- I like the combination of emotional lyrics and ubeat instrumentals.
+
+ https://youtu.be/fd6tyv8GowY?si=5TFkQrBHCdzKUEVN 
+
+
 ## Future Enhancements
 
 - List any features you would’ve liked to add if given more time

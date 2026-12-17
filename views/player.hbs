@@ -1,0 +1,35 @@
+<header>
+    <h1>Media Player</h1>
+    <p>Discover and listen to songs from the archive!</p>
+    <a href="/">Back to Home</a>
+</header>
+
+<div class="media-player">
+
+    <img src="/images/bluegrid.png" alt="media player background">
+
+    <iframe id="video"
+        title="YouTube video player"
+        allow="autoplay; encrypted-media; fullscreen"
+        allowfullscreen>
+        
+        </iframe>
+
+        <button id="previous" aria-label="Previous Song"></button>
+        <button id="next" aria-label="Next Song"></button>
+        <button id="play" aria-label="Play"></button>
+
+        <div id="now-playing"></div>
+</div>
+
+<div id="playlist" hidden>
+    {{#each entries}}
+        <div class="track"
+            data-url="{{this.youtubeUrl}}"
+            data-title="{{this.songTitle}}"
+            data-artist="{{this.artist}}">
+        </div>
+    {{/each}}
+</div>
+
+<script src="/javascripts/player.js"></script>

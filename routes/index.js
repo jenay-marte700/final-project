@@ -38,7 +38,8 @@ router.post('/entries', function (req, res) {
         artist: req.body.artist,
         genre: req.body.genre,
         mood: req.body.mood,
-        reason: req.body.reason
+        reason: req.body.reason,
+        youtubeUrl: req.body.youtubeUrl
     });
 
     if (!newEntry.songTitle || !newEntry.artist || !newEntry.genre || !newEntry.mood || !newEntry.reason) {
@@ -51,9 +52,9 @@ router.post('/entries', function (req, res) {
         .then(function (savedEntry) {
             if (req.is('application/json')) {
                 return res.status(201).json(savedEntry);
-            } 
-                res.redirect('/');
-            
+            }
+            res.redirect('/');
+
         })
 
         .catch(function (error) {
@@ -62,4 +63,22 @@ router.post('/entries', function (req, res) {
             });
         });
 });
+
+/* GET media player page. */
+router.get('/player', function (req, res, next) {
+    Entry.find({
+        youtubeUrl: { $exists: true, $ne: '' }
+    }).lean()
+        .then(function (data) {
+            res.render('player', {
+                entries: data
+            });
+        })
+        .catch(function (error) {
+            console.log(error);
+            next(error);
+        });
+});
+
+
 module.exports = router;

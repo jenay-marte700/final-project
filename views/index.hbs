@@ -5,10 +5,15 @@
         and discover new music from others.
         Explore the newest entries and
         find your next favorite track!</p>
+
+    <a href="/player" class="player-link">
+        ♫ Go to Media Player
+
+    </a>
 </header>
 
-<section class="submission">
-    <h2>Submit Your Favorite Song!</h2>
+<details class="submission">
+    <summary>Submit Your Favorite Song!</summary>
     <p>Anonymously share your favorite song with the community!</p>
 
     <form action="/entries" method="POST">
@@ -27,12 +32,14 @@
         <label for="reason">Why do you love this song?</label>
         <textarea id="reason" name="reason"></textarea>
 
+        <label for="youtubeUrl">YouTube Link</label>
+        <input type="url" id="youtubeUrl" name="youtubeUrl">
+
         <button type="submit">Submit your song</button>
     </form>
-</section>
+</details>
 
 <main>
-    <h2>Newest Entries</h2>
 
     <div class="archive">
         {{#each entries}}

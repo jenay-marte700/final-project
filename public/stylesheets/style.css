@@ -7,6 +7,10 @@ body {
   margin: 0;
   padding: 0;
   background-color: #000000;
+  background-image:
+    radial-gradient(circle at 10% 20%, #38136b 0%, transparent 30%),
+    radial-gradient(circle at 90% 60%, #194b16 0%, transparent 30%);
+  background-attachment: fixed;
   color: #ffffff;
 }
 
@@ -19,6 +23,11 @@ h1 {
   font-size: 50px;
   color: #8f56f7;
   margin-bottom: 20px;
+  font-family: "Rubik Dirt", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 70px;
+  color: #8f56f7;
 }
 
 header p {
@@ -26,15 +35,35 @@ header p {
   max-width: 600px;
   margin: auto;
   line-height: 1.6;
+  font-family: "Play", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
 }
 
 main {
   max-width: 1200px;
   margin: auto;
+  font-family: "Play", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 h2 {
   margin-bottom: 20px;
+}
+
+main h2 {
+  font-style: italic;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+main h2::before,
+main h2::after {
+  content: " — ";
+  color: #4dd63e;
 }
 
 .archive {
@@ -67,15 +96,334 @@ h2 {
   gap: 10px;
 }
 
-.tag span {
-  background-color: #8f56f7;
+.tags span {
+  background-color: #8040e1;
   color: #ffffff;
-  padding: 5px 10px;
-  border-radius: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
   font-size: 14px;
 }
 
 .reason {
   line-height: 1.6;
   margin-top: 20px;
+}
+
+/* submission form */
+
+.submission {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #8040e1, #38136b);
+  border: 1px solid #8f56f7;
+}
+
+.submission form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.submission label {
+  font-weight: bold;
+}
+
+.submission input,
+.submission textarea {
+  padding: 12px;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border: 1px solid #4dd63e;
+  border-radius: 5px;
+  font: inherit;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.submission textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.submission button {
+  padding: 12px;
+  background-color: #4dd63e;
+  color: #000000;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.submission button:hover {
+  background-color: #3cb32f;
+}
+
+/* song card animation */
+
+.song-card {
+  background-color: #1a1a1a;
+  border-radius: 10px;
+  padding: 20px;
+  width: 300px;
+  max-width: 100%;
+  transition: transform 0.3s;
+}
+
+.song-card:hover {
+  transform: scale(1.05);
+}
+
+
+.submission summary {
+  background-color: #4dd63e;
+  background: linear-gradient(90deg, #4dd63e, #a2ef60);
+  color: #ffffff;
+  padding: 12px;
+  border: none;
+  border-radius: 20px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background-color 0.3s;
+}
+
+.submission summary:hover {
+  background: #a2ef60;
+}
+
+.submission[open] summary {
+  margin-bottom: 20px;
+}
+
+
+.song-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #8f56f7;
+  background: linear-gradient(135deg, #252039, #111111);
+}
+
+.song-card::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: -100px;
+  width: 100px;
+  height: 100px;
+  border: 15px solid #8f56f7;
+  border-radius: 50%;
+  right: -40px;
+  opacity: 0.3;
+  pointer-events: none;
+  transition: left 0.5s ease-in-out;
+}
+
+.song-card:hover {
+  border-color: #4dd63e;
+  box-shadow: 0 0 15px #4dd63e;
+}
+
+/* header */
+header {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #38136b, #080808);
+  border-bottom: 2px solid #8f56f7;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border: 20px solid #8f56f7;
+  border-radius: 50%;
+  bottom: -150px;
+  left: -80px;
+  box-shadow: 0 0 0 15px #4dd63e,
+    0 0 0 35px #8f56f7;
+  opacity: 0.5;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 15px solid #4dd63e;
+  border-radius: 50%;
+  top: -80px;
+  right: -40px;
+  box-shadow: 0 0 0 15px #8f56f7,
+    0 0 0 30px #4dd63e;
+  opacity: 0.5;
+}
+
+header h1,
+header p {
+  position: relative;
+  z-index: 1;
+}
+
+/* song card decorations */
+
+.song-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #292039, #111111);
+  border: 1px solid #8f56f7;
+  border-radius: 15px;
+  width: 350px;
+  max-width: 100%;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.song-card::before {
+  content: "♫";
+  display: block;
+  font-size: 30px;
+  color: #8f56f7;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #4dd63e;
+  padding-bottom: 10px;
+}
+
+.song-card::after {
+  content: "";
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 10px solid #8f56f7;
+  border-radius: 50%;
+  top: -35px;
+  right: -25px;
+  box-shadow: 0 0 0 10px #4dd63e;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.song-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px #8f56f7;
+  border-color: #4dd63e;
+}
+
+
+/* Media player Styling */
+
+.media-player {
+  position: relative;
+  width: 700px;
+  max-width: 100%;
+  margin: 40px auto;
+  overflow: hidden;
+}
+
+.media-player img {
+  width: 100%;
+  display: block;
+}
+
+.media-player iframe {
+  position: absolute;
+  top: 6.5%;
+  left: 23.5%;
+  width: 69%;
+  height: 61%;
+  border: none;
+  background-color: transparent;
+}
+
+.media-player button {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 9%;
+  height: 12%;
+  top: 85%;
+  border-radius: 50%;
+}
+
+.media-player button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+#previous {
+  left: 18%;
+}
+
+#next {
+  left: 27%;
+}
+
+#play {
+  left: 39%;
+}
+
+#now-playing {
+  position: absolute;
+  top: 77%;
+  left: 12%;
+  width: 81%;
+  height: 8%;
+  color: #00eaff;
+  font-family: "Play", sans-serif;
+  font-size: clamp(9px, 2vw, 16px);
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.player-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  background-color: #8f56f7;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-family: "Play", sans-serif;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.player-link:hover {
+  background-color: #4dd63e;
+  color: black;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 50px;
+  }
+
+  header {
+    padding: 40px 15px;
+  }
+
+  main {
+    padding: 15px;
+  }
+
+  .submission {
+    margin: 20px 15px;
+  }
+
+  .archive {
+    padding: 0;
+  }
+
+  .song-card {
+    width: 100%;
+  }
 }
